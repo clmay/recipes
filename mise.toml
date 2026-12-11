@@ -11,6 +11,7 @@ run = [
   "cook build web _site --base-path recipes --lang en-US",
   "scripts/group-ingredients.exs recipes _site",
   "scripts/flatten-recipe-urls.exs recipes _site",
+  "scripts/extend-footer.exs _site",
 ]
 
 [tasks.serve]
