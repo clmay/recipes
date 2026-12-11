@@ -13,6 +13,7 @@ defmodule GroupIngredients do
   @card_start "<!-- Display ingredients grouped by section -->"
   @card_end ~s(<div class="md:col-span-2">)
   @list_end "</ul>"
+  @cookware_start ~s(<h2 class="text-title font-bold mt-6 mb-4 text-text">🍳 Cookware</h2>)
 
   def run(src, out) do
     for recipe <- src |> Path.join("*.cook") |> Path.wildcard() |> Enum.sort() do
@@ -21,10 +22,26 @@ defmodule GroupIngredients do
       with [before, rest] <- String.split(File.read!(page), @card_start, parts: 2),
            [card, following] <- String.split(rest, @card_end, parts: 2),
            [_ | _] = pieces when length(pieces) > 1 <- String.split(card, @list_end) do
-        File.write!(page, [before, card(src, Path.basename(recipe)), List.last(pieces), @card_end, following])
+        File.write!(page, [before, card(src, Path.basename(recipe)), tail(src, card, pieces, Path.basename(recipe)), @card_end, following])
       else
         _ -> fail("#{page}: ingredient card not found; CookCLI's page layout may have changed")
       end
+    end
+  end
+
+  # What follows the ingredient lists in CookCLI's card: its cookware list, if
+  # the recipe uses any, then the card's closing tags. A recipe with cookware
+  # must have that list, so a change in CookCLI's markup fails the build instead
+  # of silently dropping it.
+  defp tail(src, card, pieces, recipe) do
+    case String.split(card, @cookware_start, parts: 2) do
+      [_, cookware] ->
+        @cookware_start <> cookware
+
+      [_] ->
+        if cook(src, ["recipe", "read", "-f", "json", recipe])["cookware"] != [],
+          do: fail("#{recipe}: CookCLI's cookware list not found; its page layout may have changed"),
+          else: List.last(pieces)
     end
   end
 
