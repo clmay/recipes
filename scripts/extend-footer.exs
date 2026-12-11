@@ -1,6 +1,6 @@
 #!/usr/bin/env elixir
 # Extend each built page's footer from "Built with CookCLI" to "Built with
-# CookCLI + custom scripts. Recipes written by Chase May.", linking "custom
+# CookCLI + custom scripts. Recipes by Chase May.", linking "custom
 # scripts" to this repository and "Chase May" to his GitHub profile.
 #
 # CookCLI writes the footer itself and offers no setting for it. Every page in
@@ -19,7 +19,7 @@ defmodule ExtendFooter do
       text = File.read!(file)
 
       case String.split(text, @cookcli) do
-        [before, rest] -> File.write!(file, before <> @cookcli <> " + " <> @scripts <> ". Recipes written by " <> @author <> "." <> rest)
+        [before, rest] -> File.write!(file, before <> @cookcli <> " + " <> @scripts <> ". Recipes by " <> @author <> "." <> rest)
         _ -> fail("#{file}: expected CookCLI's footer link exactly once")
       end
     end
