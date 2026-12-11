@@ -9,6 +9,7 @@ My recipes, written in [Cooklang](https://cooklang.org) and published at <https:
 - `scripts/group-ingredients.exs`: rewrites each built page's ingredient list as one list, grouped by grocery section.
 - `scripts/flatten-recipe-urls.exs`: moves each built recipe page from `/recipes/recipe/NAME.html` to `/recipes/NAME/`.
 - `scripts/extend-footer.exs`: extends each built page's footer with a "custom scripts" link to this repository and an author link.
+- `scripts/label-section-cards.exs`: titles each section's opening card in cooking mode "Get ready: SECTION", so its ingredient list reads as things to gather, not combine.
 - `mise.toml`: the tools the build needs, and the build task.
 
 ## Building

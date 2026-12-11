@@ -12,6 +12,7 @@ run = [
   "scripts/group-ingredients.exs recipes _site",
   "scripts/flatten-recipe-urls.exs recipes _site",
   "scripts/extend-footer.exs _site",
+  "scripts/label-section-cards.exs _site",
 ]
 
 [tasks.serve]
