@@ -15,7 +15,7 @@ My recipes, written in [Cooklang](https://cooklang.org) and published at <https:
 ```sh
 mise install     # once
 mise run build   # writes the site to _site/
-open _site/index.html
+mise run serve   # builds, then serves it at http://localhost:8000/
 ```
 
 ## Publishing

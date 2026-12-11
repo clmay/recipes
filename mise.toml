@@ -12,3 +12,8 @@ run = [
   "scripts/group-ingredients.exs recipes _site",
   "scripts/flatten-recipe-urls.exs recipes _site",
 ]
+
+[tasks.serve]
+description = "Build the site and preview it at http://localhost:8000/"
+depends = ["build"]
+run = "erl -S httpd serve --port 8000 _site"
