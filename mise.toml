@@ -1,0 +1,10 @@
+[tools]
+"github:cooklang/cookcli" = "0.42.0"
+
+[tasks.build]
+description = "Build the site into _site/"
+run = [
+  "cook doctor validate --base-path recipes",
+  "rm -rf _site",
+  "cook build web _site --base-path recipes --lang en-US",
+]
