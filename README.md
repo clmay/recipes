@@ -7,6 +7,7 @@ My recipes, written in [Cooklang](https://cooklang.org) and published at <https:
 - `recipes/*.cook`: the recipes.
 - `recipes/config/aisle.conf`: which grocery section each ingredient belongs to. Every ingredient used in a recipe needs an entry, or the build fails.
 - `scripts/group-ingredients.exs`: rewrites each built page's ingredient list as one list, grouped by grocery section.
+- `scripts/flatten-recipe-urls.exs`: moves each built recipe page from `/recipes/recipe/NAME.html` to `/recipes/NAME/`.
 - `mise.toml`: the tools the build needs, and the build task.
 
 ## Building
