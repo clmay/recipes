@@ -10,6 +10,7 @@ My recipes, written in [Cooklang](https://cooklang.org) and published at <https:
 - `scripts/flatten-recipe-urls.exs`: moves each built recipe page from `/recipes/recipe/NAME.html` to `/recipes/NAME/`.
 - `scripts/extend-footer.exs`: extends each built page's footer with a "custom scripts" link to this repository and an author link.
 - `scripts/label-section-cards.exs`: titles each section's opening card in cooking mode "Get ready: SECTION", so its ingredient list reads as things to gather, not combine.
+- `scripts/fix-recipe-shortcuts.exs`: makes the recipe page's keyboard shortcuts (`c` to cook, `p` to print) work on the static site.
 - `mise.toml`: the tools the build needs, and the build task.
 
 ## Building
