@@ -1,6 +1,6 @@
 #!/usr/bin/env elixir
 # Replace each built recipe page's ingredient card with one list grouped by
-# grocery section, then alphabetically by ingredient name.
+# grocery section, then alphabetically by ingredient name, in sentence case.
 #
 # CookCLI's page groups ingredients by cooking section and offers no setting for
 # it. The grocery sections come from recipes/config/aisle.conf, and are shown
@@ -63,8 +63,14 @@ defmodule GroupIngredients do
       end
 
     ~s(<li class="ingredient-row"><div class="flex-1 flex items-center">) <>
-      ~s(<span class="font-medium">#{escape(name)}</span>#{note}</div>) <>
+      ~s(<span class="font-medium">#{name |> sentence_case() |> escape()}</span>#{note}</div>) <>
       ~s(<span class="row-value ml-2">#{escape(Enum.map_join(quantities, ", ", &amount/1))}</span></li>)
+  end
+
+  # Only the first letter changes, so "Yukon Gold potato" keeps its capitals.
+  defp sentence_case(name) do
+    {first, rest} = String.split_at(name, 1)
+    String.upcase(first) <> rest
   end
 
   defp amount(%{"value" => value} = quantity) do
